@@ -1,0 +1,102 @@
+@use "../variables" as *;
+
+.client-detail {
+  &__form {
+    display: grid;
+    grid-template-columns: 90px 280px;
+    gap: 6px 10px;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 10px;
+
+    label {
+      display: contents;
+    }
+
+    label > span {
+      font-weight: bold;
+      color: $color-text;
+    }
+
+    input,
+    select {
+      height: 24px;
+      padding: 0 6px;
+      border: 1px solid $color-border;
+      background: $color-white;
+      font-family: $font-main;
+      font-size: $font-size;
+
+      &:focus {
+        outline: none;
+        border-color: $color-primary;
+        box-shadow: 0 0 0 1px $color-primary;
+      }
+
+      &:disabled {
+        background: $color-surface-disabled;
+        color: $color-text;
+        cursor: default;
+      }
+    }
+  }
+
+  &__readonly {
+    display: contents;
+
+    > span:first-child {
+      font-weight: bold;
+      color: $color-text;
+    }
+    > span:last-child {
+      color: $color-text;
+    }
+  }
+
+  &__notes-count {
+    display: contents;
+
+    span {
+      font-weight: bold;
+    }
+    b {
+      font-weight: normal;
+    }
+  }
+
+  &__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  
+}
+
+.add-client-form {
+  display: grid;
+  grid-template-columns: 90px 280px;
+  gap: 6px 10px;
+  font-size: 12px;
+  max-width: 500px;
+  width: 100%;
+
+  label {
+    display: contents;
+  }
+  input {
+    height: 24px;
+  }
+  .field__error {
+    grid-column: 1 / -1;
+    color: $color-danger;
+    margin: 0;
+  }
+
+  &__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+  }
+}

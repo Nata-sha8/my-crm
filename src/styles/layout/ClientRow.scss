@@ -1,0 +1,40 @@
+@use "../variables" as *;
+
+.client-row {
+  &--selected td {
+    background: $color-row-selected;
+  }
+  &__name {
+    font-weight: bold;
+  }
+  &__email {
+    color: $color-text-muted;
+  }
+  &__date {
+    color: $color-text-muted;
+    white-space: nowrap;
+  }
+  &__notes {
+    text-align: center;
+  }
+  &__badge {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 11px;
+    border: 1px solid $color-border-soft;
+    background: $badge-default-bg;
+
+    &--new {
+      background: $badge-new-bg;
+      color: $color-primary-dark;
+    }
+    &--in_progress {
+      background: $badge-progress-bg;
+      color: $badge-progress-text;
+    }
+    &--closed {
+      background: $badge-closed-bg;
+      color: $badge-closed-text;
+    }
+  }
+}

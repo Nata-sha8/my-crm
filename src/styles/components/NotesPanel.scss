@@ -1,0 +1,109 @@
+@use "../variables" as *;
+
+.notes-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 0;
+
+  &__form {
+    display: flex;
+    flex-shrink: 0;
+    gap: 6px;
+
+    input {
+      flex: 1;
+      height: 24px;
+      padding: 0 6px;
+      border: 1px solid $color-border;
+      background: $color-white;
+      font-family: $font-main;
+      font-size: $font-size;
+
+      &:focus {
+        outline: none;
+        border-color: $color-primary;
+        box-shadow: 0 0 0 1px $color-primary;
+      }
+    }
+  }
+
+  &__empty,
+  &__error {
+    margin: 6px 0;
+    font-size: 12px;
+  }
+  &__error {
+    color: $color-danger;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid $color-border-soft;
+    background: $color-white;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0; 
+  }
+
+  &__item {
+    min-height: 72px;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border-bottom: 1px solid $color-border-soft;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__text {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 48px;
+  }
+
+  &__meta {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+
+  &__delete {
+    background: none;
+    border: 1px solid transparent;
+    color: $color-danger;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 6px;
+    &:hover {
+      background: $color-danger-light;
+      border-color: $color-danger-light;
+    }
+  }
+
+  &__pagination {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    padding: 6px 0;
+  
+  }
+}

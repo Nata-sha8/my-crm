@@ -1,0 +1,41 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+}
+
+.modal {
+  background: #ece9e2;
+  border: 1px solid #8a8a8a;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+.modal__title {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  background: linear-gradient(to bottom, #1e3a5f, #2c5282);
+  border-bottom: 1px solid #8a8a8a;
+}
+.modal__description {
+  margin: 0;
+  padding: 14px 12px 0;
+  color: #1a1a1a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 12px;
+  border-top: 1px solid #b8b8b8;
+  margin-top: 12px;
+}/*# sourceMappingURL=ConfirmDialog.css.map */

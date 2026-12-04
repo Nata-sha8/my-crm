@@ -1,0 +1,42 @@
+@use './variables' as *;
+
+.btn {
+  font-family: $font-main;
+  font-size: 12px;
+  height: 24px;
+  padding: 0 12px;
+  border: 1px solid $color-border;
+  background: linear-gradient(to bottom, #fdfdfd, #e4e1da);
+  color: $color-text;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) { background: linear-gradient(to bottom, #ffffff, #d8d4cc); }
+  &:active:not(:disabled) { background: #d0ccc4; }
+  &:focus-visible { outline: 1px dotted #000; outline-offset: -3px; }
+  &:disabled { color: #999; cursor: not-allowed; }
+
+  &--primary {
+    background: linear-gradient(to bottom, #3a6ea5, $color-primary);
+    border-color: $color-primary-dark;
+    color: $color-white;
+    font-weight: bold;
+
+    &:hover:not(:disabled) { background: linear-gradient(to bottom, #447cb5, $color-primary-dark); }
+  }
+
+  &--danger {
+    background: linear-gradient(to bottom, #c23a3f, $color-danger);
+    border-color: $color-danger-dark;
+    color: $color-white;
+    font-weight: bold;
+
+    &:hover:not(:disabled) { background: linear-gradient(to bottom, #d04449, $color-danger-dark); }
+  }
+
+  &--ghost {
+    background: linear-gradient(to bottom, #fdfdfd, #e4e1da);
+    color: $color-text;
+    border-color: $color-border;
+  }
+}
