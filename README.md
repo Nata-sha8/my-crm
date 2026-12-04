@@ -16,3 +16,6 @@ pet project — мини-CRM для управления клиентами и �
 - **Деплой:** Vercel
 
 Первый запрос может занять до 15 секунд из-за cold start на бесплатном тарифе Supabase# CRM для управления клиентами (React + Supabase)
+=======
+# my-crm
+мини-CRM (pet project)
