@@ -8,6 +8,8 @@ export default function DetailPanel({
   fetchClients,
   setConfirmDeleteId,
   setAlertState,
+  isAdmin,     
+  onLoginClick,
 }) {
   let header = "Выберите клиента";
   if (showAddForm) header = "Новый клиент";
@@ -25,6 +27,8 @@ export default function DetailPanel({
               fetchClients();
             }}
             onError={(title, message) => setAlertState({ title, message })}
+            isAdmin={isAdmin}           
+            onLoginClick={onLoginClick} 
           />
         ) : selectedClient ? (
           <ClientDetailPanel
@@ -33,6 +37,8 @@ export default function DetailPanel({
             onUpdated={() => fetchClients()}
             onDeleted={(id) => setConfirmDeleteId(id)}
             onError={(title, message) => setAlertState({ title, message })}
+            isAdmin={isAdmin}  
+            onLoginClick={onLoginClick} 
           />
         ) : (
           <p className="app__detail-empty">Выберите строку в таблице сверху или нажмите «Добавить».</p>

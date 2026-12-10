@@ -2,12 +2,14 @@ import { useState } from "react";
 import { supabase } from "./lib/supabaseClient";
 
 import { useClients } from "./hooks/useClients";
+import { useAuth } from "./hooks/useAuth";
 import Toolbar from "./components/clients/Toolbar";
 import ClientsTable from "./components/clients/ClientsTable";
 import DetailPanel from "./components/clients/DetailPanel";
 import NotesSection from "./components/notes/NotesSection";
 import ConfirmDialog from "./components/ui/ConfirmDialog";
 import AlertDialog from "./components/ui/AlertDialog";
+import LoginDialog from "./components/ui/LoginDialog";
 
 import "./styles/main.scss";
 
@@ -33,12 +35,16 @@ function App() {
     handleNotesCountChange,
   } = useClients();
 
+  const { isAdmin } = useAuth();
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [alertState, setAlertState] = useState(null);
   const [selectedClientId, setSelectedClientId] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
 
   const selectedClient = clients.find((c) => c.id === selectedClientId) || null;
+
+  const handleLogout = () => supabase.auth.signOut();
 
   async function handleDelete(id) {
     const { error } = await supabase.from("clients").delete().eq("id", id);
@@ -66,7 +72,18 @@ function App() {
 
   return (
     <div className="app">
-      <h1 className="app__title">Мои клиенты</h1>
+      <div className="app__header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <h1 className="app__title">Мои клиенты</h1>
+        {isAdmin ? (
+          <button className="btn btn--danger" onClick={handleLogout}>
+            Выйти
+          </button>
+        ) : (
+          <button className="btn btn--primary" onClick={() => setIsLoginOpen(true)}>
+            Войти
+          </button>
+        )}
+      </div>
 
       <Toolbar
         search={search}
@@ -80,6 +97,8 @@ function App() {
         onAddClick={handleAddClick}
         fetchClients={fetchClients}
         loading={loading}
+         isAdmin={isAdmin}
+         onLoginClick={() => setIsLoginOpen(true)}
       />
 
       <div className="app__table-section">
@@ -109,6 +128,8 @@ function App() {
             fetchClients={fetchClients}
             setConfirmDeleteId={setConfirmDeleteId}
             setAlertState={setAlertState}
+            isAdmin={isAdmin}
+          onLoginClick={() => setIsLoginOpen(true)}
           />
         </div>
 
@@ -117,9 +138,17 @@ function App() {
             selectedClient={selectedClient}
             handleNotesCountChange={handleNotesCountChange}
             onError={(title, message) => setAlertState({ title, message })}
+            isAdmin={isAdmin}
+          onLoginClick={() => setIsLoginOpen(true)}
           />
         </div>
       </div>
+
+      <LoginDialog 
+        open={isLoginOpen} 
+        onClose={() => setIsLoginOpen(false)} 
+        onError={(title, message) => setAlertState({ title, message })}
+      />
 
       <ConfirmDialog
         open={confirmDeleteId !== null}

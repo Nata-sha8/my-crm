@@ -4,7 +4,7 @@ import { formatDateTime } from "../../lib/formatDate";
 
 const NOTES_PAGE_SIZE = 5;
 
-export default function NotesPanel({ client, onNotesCountChange, onError }) {
+export default function NotesPanel({ client, onNotesCountChange, onError, isAdmin, onLoginClick }) {
   const [notes, setNotes] = useState([]);
   const [text, setText] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -31,7 +31,7 @@ export default function NotesPanel({ client, onNotesCountChange, onError }) {
       setNotes(data);
       setTotal(count ?? 0);
     }
-    setNotesLoading(false)
+    setNotesLoading(false);
   }
 
   // Сброс при смене клиента
@@ -77,9 +77,36 @@ export default function NotesPanel({ client, onNotesCountChange, onError }) {
 
   return (
     <div className="notes-panel">
-      <form className="notes-panel__form" onSubmit={addNote}>
-        <input placeholder="Новая заметка..." value={text} onChange={(e) => setText(e.target.value)} />
-        <button type="submit" disabled={submitting}>
+      <form
+        className="notes-panel__form"
+        onSubmit={(e) => {
+          if (!isAdmin) {
+            e.preventDefault();
+            onLoginClick();
+            return;
+          }
+          addNote(e);
+        }}
+      >
+        <input
+          type="text"
+          placeholder={isAdmin ? "Новая заметка..." : "Войдите, чтобы добавить заметку"}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          disabled={!isAdmin}
+        />
+        <button
+          type="button"
+          className={`btn ${!isAdmin ? "btn--locked" : ""}`}
+          onClick={(e) => {
+            if (!isAdmin) {
+              onLoginClick();
+            } else {
+              addNote(e);
+            }
+          }}
+          disabled={submitting}
+        >
           {submitting ? "Добавляю..." : "Добавить"}
         </button>
       </form>
@@ -96,7 +123,12 @@ export default function NotesPanel({ client, onNotesCountChange, onError }) {
             <li key={note.id} className="notes-panel__item">
               <div className="notes-panel__meta">
                 <small>{formatDateTime(note.created_at)}</small>
-                <button type="button" className="notes-panel__delete" onClick={() => deleteNote(note.id)}>
+                <button
+                  type="button"
+                  className={`notes-panel__delete ${!isAdmin ? "btn--locked" : ""}`}
+                  onClick={() => (isAdmin ? deleteNote(note.id) : onLoginClick())}
+                  title={!isAdmin ? "Войдите, чтобы удалить" : ""}
+                >
                   ×
                 </button>
               </div>

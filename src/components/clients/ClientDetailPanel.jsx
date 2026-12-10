@@ -3,7 +3,15 @@ import { supabase } from "../../lib/supabaseClient";
 import { formatDateTime } from "../../lib/formatDate";
 import { validateEmail } from "../../lib/validateEmail";
 
-export default function ClientDetailPanel({ client, notesCount, onUpdated, onDeleted, onError }) {
+export default function ClientDetailPanel({
+  client,
+  notesCount,
+  onUpdated,
+  onDeleted,
+  onError,
+  isAdmin,
+  onLoginClick,
+}) {
   const [editing, setEditing] = useState(false);
   const [editName, setEditName] = useState(client.name);
   const [editEmail, setEditEmail] = useState(client.email || "");
@@ -90,16 +98,26 @@ export default function ClientDetailPanel({ client, notesCount, onUpdated, onDel
             <>
               <button
                 type="button"
-                className="btn btn--primary"
+                className={`btn btn--primary ${!isAdmin ? "btn--locked" : ""}`}
                 onClick={(e) => {
-                  e.preventDefault(); 
-                  e.stopPropagation(); 
+                  if (!isAdmin) {
+                    onLoginClick();
+                    return;
+                  }
+                  e.preventDefault();
+                  e.stopPropagation();
                   setEditing(true);
                 }}
+                title={!isAdmin ? "Войдите, чтобы редактировать" : ""}
               >
                 Изменить
               </button>
-              <button type="button" onClick={() => onDeleted(client.id)}>
+              <button
+                type="button"
+                className={`btn ${!isAdmin ? "btn--locked" : ""}`}
+                onClick={() => (isAdmin ? onDeleted(client.id) : onLoginClick())}
+                title={!isAdmin ? "Войдите, чтобы удалять" : ""}
+              >
                 Удалить
               </button>
             </>

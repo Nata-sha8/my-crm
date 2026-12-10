@@ -1,7 +1,7 @@
 @use "../variables" as *;
 
 .app {
-  max-width: 1200px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 12px;
   height: 100vh;
@@ -206,5 +206,40 @@
       margin: 0 0 8px;
       color: $color-text-muted;
     }
+  }
+}
+
+@media (min-width: 1440px) {
+  .app {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .app__table th,
+  .app__table td {
+    padding: 10px 12px; 
+    font-size: 14px; 
+  }
+
+  .app__detail-body {
+    padding: 16px;
+  }
+
+  .client-detail__form input,
+  .client-detail__form select,
+  .add-client-form input,
+  .notes-panel__form input {
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .btn {
+    height: 32px;
+    font-size: 14px;
+    padding: 0 16px;
+  }
+  
+  .notes-panel__item {
+    min-height: 90px; 
   }
 }

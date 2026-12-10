@@ -44,3 +44,19 @@
     margin-top: 12px;
   }
 }
+
+@media (min-width: 1440px) {
+  .modal {
+    max-width: 550px; /* Расширяем модалку */
+  }
+  
+  .modal__title {
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+  
+  .modal__description {
+    padding: 20px 16px 0;
+    font-size: 14px;
+  }
+}

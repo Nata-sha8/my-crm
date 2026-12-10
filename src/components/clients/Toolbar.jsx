@@ -10,12 +10,16 @@ export default function Toolbar({
   onAddClick,
   fetchClients,
   loading,
+  isAdmin,
+  onLoginClick,
 }) {
   return (
     <div className="app__toolbar">
       <button
         type="button"
-        className="btn btn--primary" onClick={onAddClick}
+        className={`btn btn--primary ${!isAdmin ? "btn--locked" : ""}`}
+        onClick={() => (isAdmin ? onAddClick() : onLoginClick())}
+        title={!isAdmin ? "Войдите, чтобы добавлять клиентов" : ""}
       >
         Добавить
       </button>
