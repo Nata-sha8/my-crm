@@ -18,4 +18,4 @@ pet project — мини-CRM для управления клиентами и �
 **Демо:** [https://my-crm-demo-lilac.vercel.app](https://my-crm-demo-lilac.vercel.app)
 
 
-![Главная страница](./screenshots/main_1.JPG)
+![Главная страница](./screenshots/main_1.jpg)
