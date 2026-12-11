@@ -118,7 +118,7 @@ export default function NotesPanel({ client, onNotesCountChange, onError, isAdmi
       ) : notes.length === 0 ? (
         <p className="notes-panel__empty">Заметок пока нет</p>
       ) : (
-        <ul className="notes-panel__list">
+        <ul className={`notes-panel__list ${!isAdmin ? "notes-panel__list--locked" : ""}`}>
           {notes.map((note) => (
             <li key={note.id} className="notes-panel__item">
               <div className="notes-panel__meta">

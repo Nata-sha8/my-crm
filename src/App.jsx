@@ -89,16 +89,22 @@ function App() {
         search={search}
         setSearch={setSearch}
         statusFilter={statusFilter}
-        setStatusFilter={setStatusFilter}
+        setStatusFilter={(val) => {
+          setStatusFilter(val);
+          setPage(0);
+        }}
         sortBy={sortBy}
-        setSortBy={setSortBy}
+        setSortBy={(val) => {
+          setSortBy(val);
+          setPage(0);
+        }}
         handleSearch={handleSearch}
         handleReset={handleReset}
         onAddClick={handleAddClick}
         fetchClients={fetchClients}
         loading={loading}
-         isAdmin={isAdmin}
-         onLoginClick={() => setIsLoginOpen(true)}
+        isAdmin={isAdmin}
+        onLoginClick={() => setIsLoginOpen(true)}
       />
 
       <div className="app__table-section">
@@ -129,7 +135,7 @@ function App() {
             setConfirmDeleteId={setConfirmDeleteId}
             setAlertState={setAlertState}
             isAdmin={isAdmin}
-          onLoginClick={() => setIsLoginOpen(true)}
+            onLoginClick={() => setIsLoginOpen(true)}
           />
         </div>
 
@@ -139,14 +145,14 @@ function App() {
             handleNotesCountChange={handleNotesCountChange}
             onError={(title, message) => setAlertState({ title, message })}
             isAdmin={isAdmin}
-          onLoginClick={() => setIsLoginOpen(true)}
+            onLoginClick={() => setIsLoginOpen(true)}
           />
         </div>
       </div>
 
-      <LoginDialog 
-        open={isLoginOpen} 
-        onClose={() => setIsLoginOpen(false)} 
+      <LoginDialog
+        open={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
         onError={(title, message) => setAlertState({ title, message })}
       />
 

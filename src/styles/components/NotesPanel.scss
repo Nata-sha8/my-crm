@@ -46,7 +46,32 @@
     background: $color-white;
     flex: 1;
     overflow-y: auto;
-    min-height: 0; 
+    min-height: 0;
+
+    &--locked {
+      background-color: $color-surface-alt; // Серый фон вместо белого
+      opacity: 0.7; // Делаем блок слегка полупрозрачным
+
+      .notes-panel__item {
+        border-bottom-color: $color-border-soft;
+      }
+
+      // Приглушаем текст заметок, чтобы показать, что они неактивны
+      .notes-panel__text {
+        color: $color-text-muted;
+      }
+
+      // У крестиков (кнопок удаления) убираем красный цвет, делаем их серыми
+      .notes-panel__delete {
+        color: $color-border-soft;
+        cursor: not-allowed;
+
+        &:hover {
+          background: none; // Убираем красный ховер
+          border-color: transparent;
+        }
+      }
+    }
   }
 
   &__item {
@@ -104,6 +129,5 @@
     gap: 8px;
     font-size: 12px;
     padding: 6px 0;
-  
   }
 }
